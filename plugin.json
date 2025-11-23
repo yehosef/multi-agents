@@ -1,12 +1,12 @@
 {
   "name": "multi-agent-orchestrator",
-  "version": "0.1.0",
-  "description": "Intelligent multi-agent orchestrator that routes tasks to specialized model-based agents for optimal balance of cost, speed, and quality",
+  "version": "1.0.0",
+  "description": "Experimental multi-agent orchestrator that runs multiple model-based agents in parallel to compare quality and learn which models excel at which tasks",
   "author": "yehosef",
   "skills": [
     {
       "name": "orchestrate",
-      "description": "Routes tasks to specialized agents based on complexity. Supports parallel execution, dual-planning, and critique patterns for 'ultrathink' mode.",
+      "description": "Routes tasks to specialized model-based agents. Supports parallel execution to compare model performance and quality. Experiment-focused.",
       "file": "SKILL.md"
     }
   ],
@@ -14,26 +14,58 @@
     {
       "name": "orchestrator",
       "model": "sonnet",
-      "description": "Main routing agent that analyzes tasks and coordinates specialized agents",
+      "description": "Main routing agent that coordinates specialized model-based agents and can run them in parallel for comparison",
       "file": "agents/orchestrator.md"
+    },
+    {
+      "name": "planner-opus",
+      "model": "opus",
+      "description": "Planning agent using Opus for maximum reasoning on complex strategic decisions",
+      "file": "agents/planner-opus.md"
     },
     {
       "name": "planner-sonnet",
       "model": "sonnet",
-      "description": "Standard planning agent for most planning tasks",
+      "description": "Planning agent using Sonnet for balanced quality and cost",
       "file": "agents/planner-sonnet.md"
+    },
+    {
+      "name": "planner-haiku",
+      "model": "haiku",
+      "description": "Planning agent using Haiku for fast, cost-effective simple planning",
+      "file": "agents/planner-haiku.md"
+    },
+    {
+      "name": "researcher-opus",
+      "model": "opus",
+      "description": "Research agent using Opus for deep investigation and sophisticated analysis",
+      "file": "agents/researcher-opus.md"
     },
     {
       "name": "researcher-sonnet",
       "model": "sonnet",
-      "description": "Research and information gathering agent",
+      "description": "Research agent using Sonnet for balanced research quality and cost",
       "file": "agents/researcher-sonnet.md"
+    },
+    {
+      "name": "researcher-haiku",
+      "model": "haiku",
+      "description": "Research agent using Haiku for fast lookups and simple information gathering",
+      "file": "agents/researcher-haiku.md"
+    },
+    {
+      "name": "critic-opus",
+      "model": "opus",
+      "description": "Critical review agent using Opus to find blind spots and improve quality",
+      "file": "agents/critic-opus.md"
     }
   ],
   "configuration": {
-    "defaultComplexity": "auto",
-    "enableCostEstimation": true,
-    "allowParallelExecution": true,
-    "maxParallelAgents": 3
+    "experimentMode": true,
+    "enableParallelExecution": true,
+    "enableComparison": true,
+    "maxParallelAgents": 5,
+    "defaultPattern": "compare",
+    "trackModelPerformance": true
   }
 }
