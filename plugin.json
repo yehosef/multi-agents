@@ -1,0 +1,39 @@
+{
+  "name": "multi-agent-orchestrator",
+  "version": "0.1.0",
+  "description": "Intelligent multi-agent orchestrator that routes tasks to specialized model-based agents for optimal balance of cost, speed, and quality",
+  "author": "yehosef",
+  "skills": [
+    {
+      "name": "orchestrate",
+      "description": "Routes tasks to specialized agents based on complexity. Supports parallel execution, dual-planning, and critique patterns for 'ultrathink' mode.",
+      "file": "SKILL.md"
+    }
+  ],
+  "agents": [
+    {
+      "name": "orchestrator",
+      "model": "sonnet",
+      "description": "Main routing agent that analyzes tasks and coordinates specialized agents",
+      "file": "agents/orchestrator.md"
+    },
+    {
+      "name": "planner-sonnet",
+      "model": "sonnet",
+      "description": "Standard planning agent for most planning tasks",
+      "file": "agents/planner-sonnet.md"
+    },
+    {
+      "name": "researcher-sonnet",
+      "model": "sonnet",
+      "description": "Research and information gathering agent",
+      "file": "agents/researcher-sonnet.md"
+    }
+  ],
+  "configuration": {
+    "defaultComplexity": "auto",
+    "enableCostEstimation": true,
+    "allowParallelExecution": true,
+    "maxParallelAgents": 3
+  }
+}
